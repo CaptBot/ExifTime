@@ -37,7 +37,7 @@ output_dir/
 python3 -m pip install numpy Pillow
 ```
 
-- NetworkX 是可选依赖。安装后，配对阶段会使用 NetworkX 的最大权匹配；未安装时会使用确定性的贪心匹配回退方案。
+- NetworkX 是可选依赖。需要最大权匹配时，可在当前 Python 环境中运行 `python3 -m pip install networkx` 安装；安装后，配对阶段会使用 NetworkX 的最大权匹配，未安装时则自动使用确定性的贪心匹配回退方案。
 
 ## 使用方法
 
