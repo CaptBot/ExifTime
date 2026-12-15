@@ -1,10 +1,11 @@
+import csv
 import os
 import unittest
 from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from exiftime import build_plan, collect_images
+from exiftime import build_plan, collect_images, write_manifest
 
 
 class CollectImagesTests(unittest.TestCase):
@@ -89,6 +90,68 @@ class BuildPlanTests(unittest.TestCase):
                     f"{next_stamp}_001.webp",
                 ],
             )
+
+
+class WriteManifestTests(unittest.TestCase):
+    def test_writes_ordered_csv_headers_rows_and_utf8_bom(self):
+        with TemporaryDirectory() as temp_dir:
+            manifest_path = Path(temp_dir) / "rename_map.csv"
+            plan = [
+                {
+                    "original_name": "原图一.jpg",
+                    "new_name": "20240102_030405_001.jpg",
+                    "mtime": "2024-01-02 03:04:05",
+                    "mtime_ts": 1_704_164_645,
+                    "seq_in_second": 1,
+                    "time_source": "mtime",
+                },
+                {
+                    "original_name": "原图二.png",
+                    "new_name": "20240102_030406_001.png",
+                    "mtime": "2024-01-02 03:04:06",
+                    "mtime_ts": 1_704_164_646,
+                    "seq_in_second": 1,
+                    "time_source": "mtime",
+                },
+            ]
+
+            write_manifest(str(manifest_path), plan)
+
+            self.assertTrue(manifest_path.read_bytes().startswith(b"\xef\xbb\xbf"))
+            with manifest_path.open("r", newline="", encoding="utf-8-sig") as csv_file:
+                reader = csv.DictReader(csv_file)
+                self.assertEqual(
+                    reader.fieldnames,
+                    [
+                        "original_name",
+                        "new_name",
+                        "mtime",
+                        "mtime_ts",
+                        "seq_in_second",
+                        "time_source",
+                    ],
+                )
+                self.assertEqual(
+                    list(reader),
+                    [
+                        {
+                            "original_name": "原图一.jpg",
+                            "new_name": "20240102_030405_001.jpg",
+                            "mtime": "2024-01-02 03:04:05",
+                            "mtime_ts": "1704164645",
+                            "seq_in_second": "1",
+                            "time_source": "mtime",
+                        },
+                        {
+                            "original_name": "原图二.png",
+                            "new_name": "20240102_030406_001.png",
+                            "mtime": "2024-01-02 03:04:06",
+                            "mtime_ts": "1704164646",
+                            "seq_in_second": "1",
+                            "time_source": "mtime",
+                        },
+                    ],
+                )
 
 
 if __name__ == "__main__":

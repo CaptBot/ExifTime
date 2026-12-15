@@ -84,3 +84,11 @@ python3 stereo_exiftime.py /path/to/stereo_images --output-dir /path/to/output -
 - `exiftime.py` 默认跳过已经存在的目标图片；只有指定 `--overwrite` 才会覆盖。
 - `stereo_exiftime.py` 的左右配对依赖图像相似度和几何启发式。请抽查 `stereo_pairs.csv`，尤其是在图片纹理少、曝光差异大或左右图时间差较大的数据集上。
 - 建议先对少量图片使用 `--dry-run` 或 `--limit`，并将输出写入新目录。
+
+## 开发与测试
+
+运行单元测试（只依赖 Python 标准库）：
+
+```bash
+python3 -m unittest discover -s tests -v
+```
