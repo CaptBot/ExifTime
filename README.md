@@ -47,8 +47,10 @@ python3 -m pip install numpy Pillow
 
 ```bash
 python3 exiftime.py /path/to/images --dry-run
-python3 exiftime.py /path/to/images --recursive --tz Asia/Shanghai
+python3 exiftime.py /path/to/images --recursive --tz Asia/Shanghai --output-dir /path/to/ordered
 ```
+
+上面第二条命令会递归扫描子目录，并把整理结果写入指定的 `/path/to/ordered` 目录。
 
 常用参数：
 
