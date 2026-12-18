@@ -96,3 +96,4 @@ python3 stereo_exiftime.py /path/to/stereo_images --output-dir /path/to/output -
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+运行测试前请先进入仓库根目录。
