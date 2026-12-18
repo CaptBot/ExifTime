@@ -67,6 +67,8 @@ python3 stereo_exiftime.py /path/to/stereo_images --dry-run --limit 200
 python3 stereo_exiftime.py /path/to/stereo_images --output-dir /path/to/output --workers 4
 ```
 
+上面第一条命令只处理排序后的前 200 张图片，适合先小规模试运行确认配对效果。
+
 常用参数：
 
 - `-o`、`--output-dir`：指定输出目录。
