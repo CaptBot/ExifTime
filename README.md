@@ -91,7 +91,7 @@ python3 stereo_exiftime.py /path/to/stereo_images --output-dir /path/to/output -
 
 ## 开发与测试
 
-运行单元测试（只依赖 Python 标准库）：
+运行单元测试（只依赖 Python 标准库，测试文件位于 `tests/test_exiftime.py`）：
 
 ```bash
 python3 -m unittest discover -s tests -v
