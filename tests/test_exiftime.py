@@ -46,6 +46,13 @@ class CollectImagesTests(unittest.TestCase):
             self.assertEqual(collect_images(temp_dir, recursive=False), [])
             self.assertEqual(collect_images(temp_dir, recursive=True), [])
 
+    def test_non_image_files_are_ignored(self):
+        with TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            (root / "notes.txt").touch()
+            (root / "readme.md").touch()
+            self.assertEqual(collect_images(str(root), recursive=True), [])
+
 
 class BuildPlanTests(unittest.TestCase):
     def test_sorts_by_second_then_name_and_numbers_each_second(self):
