@@ -132,6 +132,16 @@ class BuildPlanTests(unittest.TestCase):
         with TemporaryDirectory() as temp_dir:
             self.assertEqual(build_plan(temp_dir, [], tz=None), [])
 
+    def test_output_extension_is_lowercased(self):
+        with TemporaryDirectory() as temp_dir:
+            for name in ("A.JPG", "b.Png"):
+                path = Path(temp_dir) / name
+                path.write_bytes(b"x")
+                os.utime(path, (1704164645, 1704164645))
+            plan = build_plan(temp_dir, ["A.JPG", "b.Png"], tz=None)
+            self.assertTrue(all(p["new_name"].endswith((".jpg", ".png")) for p in plan))
+            self.assertFalse(any(p["new_name"].endswith((".JPG", ".Png")) for p in plan))
+
 
 class WriteManifestTests(unittest.TestCase):
     def test_writes_ordered_csv_headers_rows_and_utf8_bom(self):
