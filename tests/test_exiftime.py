@@ -40,6 +40,11 @@ class CollectImagesTests(unittest.TestCase):
                 result,
                 ["a.jpg", "b.PNG", expected_nested_path],
             )
+            
+    def test_empty_directory_returns_no_images(self):
+        with TemporaryDirectory() as temp_dir:
+            self.assertEqual(collect_images(temp_dir, recursive=False), [])
+            self.assertEqual(collect_images(temp_dir, recursive=True), [])
 
 
 class BuildPlanTests(unittest.TestCase):
