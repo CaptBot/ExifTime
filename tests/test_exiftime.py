@@ -194,6 +194,14 @@ class WriteManifestTests(unittest.TestCase):
                     ],
                 )
 
-
-if __name__ == "__main__":
+    def test_empty_plan_writes_header_only(self):
+        with TemporaryDirectory() as temp_dir:
+            manifest_path = Path(temp_dir) / "rename_map.csv"
+            write_manifest(str(manifest_path), [])
+            lines = manifest_path.read_text(encoding="utf-8-sig").splitlines()
+            self.assertEqual(len(lines), 1)
+            self.assertIn("original_name", lines[0])
+            
+    
+    if __name__ == "__main__":
     unittest.main()
