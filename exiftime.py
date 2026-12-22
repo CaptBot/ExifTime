@@ -70,6 +70,7 @@ def build_plan(input_dir: str, names: list[str], tz: ZoneInfo | None):
         dt = format_ts(ts_sec, tz)
         for seq, name in enumerate(group, start=1):
             stem, ext = os.path.splitext(name)
+            ext = ext.lower()
             if not ext:
                 ext = ".jpg"
             new_name = f"{dt.strftime('%Y%m%d_%H%M%S')}_{seq:0{width}d}{ext}"
