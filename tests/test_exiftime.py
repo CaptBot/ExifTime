@@ -121,6 +121,10 @@ class BuildPlanTests(unittest.TestCase):
                 [1, 2],
             )
 
+    def test_empty_input_builds_empty_plan(self):
+        with TemporaryDirectory() as temp_dir:
+            self.assertEqual(build_plan(temp_dir, [], tz=None), [])
+
 
 class WriteManifestTests(unittest.TestCase):
     def test_writes_ordered_csv_headers_rows_and_utf8_bom(self):
