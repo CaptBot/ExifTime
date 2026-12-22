@@ -91,6 +91,31 @@ class BuildPlanTests(unittest.TestCase):
                 ],
             )
 
+    def test_same_second_ignores_subsecond_and_orders_by_name(self):
+        with TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            base = 1_700_000_000
+            # b.jpg 的亚秒 mtime 更早，但同秒内应按原文件名排序
+            timestamps = {
+                "a.png": base + 0.9,
+                "b.jpg": base + 0.1,
+            }
+            for name, timestamp in timestamps.items():
+                path = root / name
+                path.touch()
+                os.utime(path, (timestamp, timestamp))
+
+            plan = build_plan(str(root), ["b.jpg", "a.png"], tz=None)
+
+            self.assertEqual(
+                [entry["original_name"] for entry in plan],
+                ["a.png", "b.jpg"],
+            )
+            self.assertEqual(
+                [entry["seq_in_second"] for entry in plan],
+                [1, 2],
+            )
+
 
 class WriteManifestTests(unittest.TestCase):
     def test_writes_ordered_csv_headers_rows_and_utf8_bom(self):
