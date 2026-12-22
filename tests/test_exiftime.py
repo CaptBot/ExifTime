@@ -203,5 +203,5 @@ class WriteManifestTests(unittest.TestCase):
             self.assertIn("original_name", lines[0])
             
     
-    if __name__ == "__main__":
+if __name__ == "__main__":
     unittest.main()
