@@ -57,6 +57,17 @@ class CollectImagesTests(unittest.TestCase):
                 ["a.HEIC", "b.heif"],
             )
 
+    def test_tif_and_tiff_are_collected(self):
+        with TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            (root / "a.tif").touch()
+            (root / "b.TIFF").touch()
+
+            self.assertEqual(
+                collect_images(str(root), recursive=False),
+                ["a.tif", "b.TIFF"],
+            )
+
     def test_non_image_files_are_ignored(self):
         with TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
