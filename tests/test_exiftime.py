@@ -46,6 +46,17 @@ class CollectImagesTests(unittest.TestCase):
             self.assertEqual(collect_images(temp_dir, recursive=False), [])
             self.assertEqual(collect_images(temp_dir, recursive=True), [])
 
+    def test_heic_and_heif_are_collected_case_insensitively(self):
+        with TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            (root / "a.HEIC").touch()
+            (root / "b.heif").touch()
+
+            self.assertEqual(
+                collect_images(str(root), recursive=False),
+                ["a.HEIC", "b.heif"],
+            )
+
     def test_non_image_files_are_ignored(self):
         with TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
